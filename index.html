@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lume • Perfumaria</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <header>
+    <nav>
+      <a class="logo" href="#">LUME</a>
+      <a href="#colecao">Perfumes</a>
+      <button id="abrir"><svg viewBox="0 0 24 24" width="21" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h16l1 15H3L4 7zm4 3V6a4 4 0 0 1 8 0v4"/></svg> Carrinho <b id="contador">0</b></button>
+    </nav>
+  </header>
+  <main>
+    <section class="destaque">
+      <div>
+        <small>Giorgio Armani</small>
+        <h1>Acqua di Giò</h1>
+        <p>Limão, jasmim e aquele frescor de quem<br> acabou de sair do mar.</p>
+        <a href="#gio">Ver perfume &nbsp; ↘</a>
+      </div>
+      <img src="./imagens/gio.jpg" alt="Frasco fosco do Acqua di Giò">
+    </section>
+    <section id="colecao">
+      <div class="linha">
+        <h2>Perfumes</h2>
+        <select id="filtro" aria-label="Filtrar por família olfativa">
+          <option value="">Todas as famílias</option>
+          <option>Frescos</option>
+          <option>Amadeirados</option>
+          <option>Adocicados</option>
+        </select>
+      </div>
+      <section id="vitrine" aria-label="Produtos" aria-live="polite"></section>
+    </section>
+  </main>
+  <footer>Lume Perfumaria · Projeto acadêmico · Compras simuladas</footer>
+  <dialog id="janela" aria-label="Carrinho e entrega">
+    <button id="fechar" aria-label="Fechar">×</button>
+    <section id="carrinho">
+      <h2>Seu carrinho</h2>
+      <div id="itens"></div>
+      <p class="linha">Total <strong id="total"></strong></p>
+      <button class="principal" id="finalizar">Finalizar Compra</button>
+      <button id="continuar">Continuar comprando</button>
+    </section>
+    <section id="checkout" hidden>
+      <h2>Entrega</h2>
+      <p class="linha">Total do pedido <strong id="resumo"></strong></p>
+      <form>
+        <label for="input-cep">CEP</label>
+        <div class="linha">
+          <input id="input-cep" required inputmode="numeric" maxlength="9" placeholder="00000-000" pattern="[0-9]{5}-?[0-9]{3}">
+          <button type="button" id="buscar">Buscar CEP</button>
+        </div>
+        <p id="aviso" role="status"></p>
+        <label>Rua<input id="rua" required></label>
+        <label>Bairro<input id="bairro" required></label>
+        <label>Cidade/UF<input id="cidade" required></label>
+        <label>Número<input id="numero" required></label>
+        <button class="principal">Confirmar Pedido</button>
+        <button type="button" id="voltar">Voltar ao carrinho</button>
+      </form>
+    </section>
+    <section id="sucesso" hidden>
+      <h2>Pedido confirmado!</h2>
+      <p id="mensagem"></p>
+      <button class="principal" id="fim">Voltar à loja</button>
+    </section>
+  </dialog>
+</body>
+</html>

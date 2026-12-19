@@ -1,0 +1,100 @@
+* { box-sizing: border-box; }
+:root { --tinta: #142932; --linha: #d9dede; }
+body { margin: 0; color: var(--tinta); font: 16px/1.5 Arial, sans-serif; }
+nav, main { width: min(92%, 1150px); margin: auto; }
+nav, .linha, #abrir, .item { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+nav { height: 80px; font-size: 15px; }
+a { color: inherit; text-decoration: none; }
+.logo { font: 32px Georgia, serif; letter-spacing: 6px; }
+button, select, input { font: inherit; color: inherit; background: white; border: 1px solid var(--linha); padding: 11px; border-radius: 6px; }
+button, select { cursor: pointer; }
+button { border: none; }
+#abrir { padding: 0; gap: 8px; }
+#contador { background: var(--tinta); color: white; border-radius: 50%; min-width: 24px; line-height: 24px; font-size: 13px; }
+.destaque {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 14px;
+  background: linear-gradient(115deg,#e6f1f3 12%,#c6e1eb 48%,#90bece 88%);
+  padding: 44px 7%;
+}
+.destaque::before {
+  content: "";
+  position: absolute;
+  inset: 62% -10% -80% 34%;
+  background: linear-gradient(165deg,#ecfbff,#8cbacc 42%,#477789);
+  border-radius: 50%;
+  transform: rotate(-9deg);
+  z-index: -1;
+}
+.destaque img {
+  position: absolute;
+  height: 93%;
+  top: 1%;
+  left: 73%;
+  transform: translateX(-50%) rotate(10deg);
+  mix-blend-mode: multiply;
+  filter: drop-shadow(18px 18px 9px #36586942);
+  z-index: -1;
+}
+small { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 2px; font-weight: bold; }
+h1, h2, h3 { font-family: Georgia, serif; font-weight: normal; line-height: 1.12; margin: 0; }
+h1 { font-size: clamp(36px,5.4vw,76px); letter-spacing: -0.05em; margin: 10px 0; }
+h2 { font-size: 36px; }
+h3 { font-size: 27px; margin-top: 6px; }
+.destaque p { margin: 0 0 24px; }
+.destaque a, .principal { display: inline-block; color: white; background: var(--tinta); padding: 13px 22px; border-radius: 6px; font-size: 15px; }
+.destaque a:hover, .principal:hover { background: #305464; }
+#colecao { padding: 42px 0; }
+select { font-size: 14px; }
+#vitrine { display: grid; grid-template-columns: repeat(3,1fr); gap: 40px 24px; margin-top: 24px; }
+article { scroll-margin-top: 20px; }
+.foto { background: #f7f6f3; border-radius: 10px; display: grid; place-items: center; margin-bottom: 20px; }
+article:nth-child(2), article:nth-child(5) { --fundo: #f1f6f7; }
+article:nth-child(3), article:nth-child(6) { --fundo: #f3f4f7; }
+.foto { background-color: var(--fundo,#f7f6f3); }
+.foto img { width: 75%; mix-blend-mode: multiply; margin: 4% 0; }
+article p { color: #56656b; font-size: 14px; margin: 7px 0 12px; }
+article strong { font-size: 19px; }
+.principal { width: 100%; margin-top: 14px; }
+footer { border-top: 1px solid var(--linha); text-align: center; padding: 24px; font-size: 14px; }
+dialog { color: inherit; width: min(94%,470px); border: none; border-radius: 14px; padding: 30px; }
+dialog::backdrop { background: #08192088; }
+dialog h2 { margin-bottom: 24px; font-size: 30px; }
+#fechar { position: absolute; right: 8px; top: 6px; font-size: 26px; }
+#continuar, #voltar { width: 100%; }
+.item { padding: 12px 0; border-bottom: 1px solid var(--linha); font-size: 14px; }
+.item img { width: 17%; }
+.item div { flex: 1; }
+.item button { text-decoration: underline; padding: 5px; }
+button:disabled { opacity: .45; cursor: default; }
+input { width: 100%; min-width: 0; display: block; margin: 4px 0 10px; font-size: 16px; }
+label, #aviso { font-size: 14px; }
+#buscar { white-space: nowrap; background: #e6f1f3; }
+#input-cep { margin: 0; }
+#aviso { color: #854422; }
+@media(max-width: 850px) {
+  #vitrine { grid-template-columns: repeat(2,1fr); }
+  .destaque img { height: 78%; top: 10%; left: 78%; }
+}
+@media(max-width: 620px) {
+  nav { height: 66px; }
+  nav a:nth-child(2) { display: none; }
+  .logo { font-size: 26px; }
+  .destaque { padding: 32px 5%; }
+  .destaque img { width: 54%; height: auto; top: 50%; transform: translate(-50%,-50%) rotate(9deg); }
+  .destaque p { width: 54%; font-size: 13px; }
+  .destaque br { display: none; }
+  h1 { font-size: 8vw; }
+  h2 { font-size: 26px; }
+  select { font-size: 13px; padding: 9px 4px; }
+  #colecao { padding: 26px 0; }
+  #vitrine { gap: 28px 12px; }
+  article { display: flex; flex-direction: column; }
+  article p { flex: 1; font-size: 13px; }
+  h3 { font-size: 21px; }
+  small { font-size: 10px; letter-spacing: 1px; }
+  article .principal { font-size: 13px; padding: 12px 2px; }
+  dialog { padding: 22px 16px; }
+}
